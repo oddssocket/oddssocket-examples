@@ -24,6 +24,16 @@ OddsSocket sends the current prices of 760+ bookmakers over REST and WebSocket. 
 | [`node/stream.mjs`](node/stream.mjs) | The WebSocket client for Node.js, using the `ws` package. |
 | [`mcp/`](mcp/) | Connect Claude, Cursor or another MCP client to the odds. |
 
+Scripts from the guides, in [`python/guides/`](python/guides/):
+
+| File | What it does | Needs |
+| --- | --- | --- |
+| [`bookmaker_odds.py`](python/guides/bookmaker_odds.py) | Prints the match winner prices of one bookmaker, bet365 by default. | Free key |
+| [`line_shopping.py`](python/guides/line_shopping.py) | Puts the same match at several bookmakers side by side and marks the best price. | Two bookmakers or more |
+| [`arbitrage_scanner.py`](python/guides/arbitrage_scanner.py) | Looks for matches where the best prices add up to a sure profit. | Two bookmakers or more |
+| [`value_bets_pinnacle.py`](python/guides/value_bets_pinnacle.py) | Lists prices that beat the Pinnacle fair price. | Pinnacle add-on |
+| [`betting_math.py`](python/guides/betting_math.py) | Odds conversion, margin removal and Kelly stakes. | No key |
+
 ## Get a key
 
 Create a key at <https://oddssocket.com/get-key/>. It starts with `os_live_` and is shown once, so store it then. The examples read it from the `ODDSSOCKET_KEY` environment variable. Keep it out of your code and out of git.
@@ -43,6 +53,12 @@ export ODDSSOCKET_KEY=os_live_...
 
 python rest_quickstart.py pinnacle soccer   # bookmaker id, sport
 python stream.py pinnacle bet365            # one or more bookmaker ids
+
+cd guides
+python bookmaker_odds.py bet365 soccer      # works on the Free plan
+python line_shopping.py bet365 bwin         # best price per outcome
+python arbitrage_scanner.py bet365 bwin william-hill
+python betting_math.py                      # no key needed
 ```
 
 On Windows PowerShell, set the key with `$env:ODDSSOCKET_KEY = "os_live_..."`.
