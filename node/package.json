@@ -1,0 +1,13 @@
+{
+  "name": "oddssocket-examples",
+  "private": true,
+  "type": "module",
+  "description": "Example clients for the OddsSocket odds API",
+  "scripts": {
+    "rest": "node rest-quickstart.mjs",
+    "stream": "node stream.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

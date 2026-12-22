@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "oddssocket": {
+      "url": "https://api.oddssocket.com/mcp",
+      "headers": { "Authorization": "Bearer YOUR_KEY" }
+    }
+  }
+}
