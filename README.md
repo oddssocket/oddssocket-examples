@@ -10,9 +10,29 @@ OddsSocket sends the current prices of 760+ bookmakers over REST and WebSocket. 
 | WebSocket address | `wss://api.oddssocket.com/v1/stream` |
 | MCP server | `https://api.oddssocket.com/mcp` |
 | Authentication | `x-api-key` header |
+| Python package | `pip install oddssocket` ([PyPI](https://pypi.org/project/oddssocket/)) |
 | Docs | <https://oddssocket.com/docs/> |
 | OpenAPI file | <https://oddssocket.com/openapi.json> |
 | Full docs as one text file | <https://oddssocket.com/llms-full.txt> |
+
+## Python package
+
+If you only want odds in Python, the [`oddssocket`](https://pypi.org/project/oddssocket/) package does the HTTP part for you. It has no dependencies, follows `next_cursor`, waits and retries on a `429`, and has helpers to convert odds and remove the margin.
+
+```bash
+pip install oddssocket
+```
+
+```python
+import os
+import oddssocket
+
+client = oddssocket.Client(os.environ["ODDSSOCKET_KEY"])
+for event in client.odds("bet365", sport="soccer", live=False):
+    print(event["home"], "v", event["away"], oddssocket.prices(event))
+```
+
+The scripts below use plain HTTP, so you can read every request they make.
 
 ## What is here
 
@@ -89,7 +109,7 @@ curl -G "https://api.oddssocket.com/v1/odds" \
   -H "x-api-key: $ODDSSOCKET_KEY"
 ```
 
-Ask for one bookmaker at a time. `next_cursor` in the answer gives you the next page and is `null` on the last one. Full reference: <https://oddssocket.com/docs/rest/>.
+Ask for one bookmaker at a time. `next_cursor` in the answer gives you the next page and is `null` on the last one. With `event_id`, `/v1/odds` returns that one event under `event` instead of a list. Full reference: <https://oddssocket.com/docs/rest/>.
 
 ## WebSocket in short
 
