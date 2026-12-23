@@ -2,7 +2,7 @@
 
 Working clients for the [OddsSocket](https://oddssocket.com) sports odds API: REST and WebSocket in Python and Node.js, plus the setup for the MCP server that lets an AI assistant read odds.
 
-OddsSocket sends the current prices of 760+ bookmakers over REST and WebSocket. You choose the bookmakers, get a key, and read their events, markets and prices in one format. There is a [free plan](https://oddssocket.com/free-odds-api/) with two bookmakers over REST and no card.
+OddsSocket sends the current prices of 765 bookmakers over REST, WebSocket and MCP. You choose the bookmakers, get a key, and read their events, markets and prices in one format. There is a [free plan](https://oddssocket.com/free-odds-api/) with two bookmakers over REST and no card, and every paid plan starts with a 3-day free trial. Pinnacle is an add-on at $139 a month.
 
 | | |
 | --- | --- |
@@ -33,6 +33,41 @@ for event in client.odds("bet365", sport="soccer", live=False):
 ```
 
 The scripts below use plain HTTP, so you can read every request they make.
+
+## MCP server in one command
+
+```bash
+claude mcp add --transport http oddssocket https://api.oddssocket.com/mcp --header "Authorization: Bearer YOUR_KEY"
+```
+
+Eight read-only tools. Leave out `--header` to try the first two with no key.
+
+| Tool | Key needed |
+| --- | --- |
+| `list_books`, `list_sports` | No |
+| `list_events`, `search_events`, `get_odds`, `compare_odds`, `find_arbitrage` | Yes, the Free plan works |
+| `get_pinnacle_fair_odds` | Yes, with the Pinnacle add-on |
+
+Cursor, VS Code, Claude Desktop and Codex: <https://oddssocket.com/mcp/> and the [`mcp/`](mcp/) folder.
+
+## How it compares
+
+Checked on 23 December 2026 unless noted. Sources: [OddsSocket pricing](https://oddssocket.com/pricing/), [Odds-API.io pricing](https://odds-api.io/pricing) (prices shown in GBP), [The Odds API](https://the-odds-api.com/) (checked 22 December 2026). Plans change, so check them again before you decide.
+
+| | OddsSocket | Odds-API.io | The Odds API |
+| --- | --- | --- | --- |
+| Bookmakers | 765 | "500+" on its homepage | "100+" |
+| Free plan | Yes: 2 bookmakers, REST, no card | No, new free keys paused | Yes: 500 credits a month |
+| Free trial on paid plans | 3 days | No | Not stated |
+| Pricing model | By bookmakers, flat | By bookmakers, flat | By request credits |
+| 2 bookmakers, REST | $59 a month | £49 a month | from $30 a month, all its bookmakers |
+| 2 bookmakers, WebSocket | $99 a month | £98 a month | No WebSocket |
+| 15 bookmakers, REST / WebSocket | $279 / $459 | £229 / £458 | n/a |
+| Pinnacle | Add-on, $139 a month | Not listed | n/a |
+| MCP server | Remote, 8 tools | 36 tools | No |
+| Historical odds | No | Yes | Yes |
+
+Where the others win: Odds-API.io has yearly billing with two months free, PayPal or crypto, 5,000 requests an hour and historical odds. The Odds API is cheaper to start and sells historical odds. More detail, with the same dates and sources: <https://oddssocket.com/benchmark/>.
 
 ## What is here
 
@@ -125,7 +160,7 @@ Rules both stream clients follow:
 - After a drop, reconnect with a growing wait (1, 2, 4 seconds, up to 30) and subscribe again. There is no resume, so a full snapshot arrives.
 - A key holds a fixed number of connections at once: 1 on Solo, more on bigger plans. One connection too many is refused with the error `too_many_connections` and close code 4029. The clients keep retrying, but retries do not fix it: close the other client first. Run one stream example at a time on a Solo key.
 
-The WebSocket is part of the paid plans and their free trial. Full reference: <https://oddssocket.com/docs/websocket/>.
+The WebSocket comes with the paid plans that include it, and works during their free trial. Full reference: <https://oddssocket.com/docs/websocket/>.
 
 ## Errors
 
